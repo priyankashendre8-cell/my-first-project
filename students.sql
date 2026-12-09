@@ -1,0 +1,21 @@
+CREATE DATABASE school;
+USE school;
+CREATE TABLE students(
+name VARCHAR(50),
+marks INT,
+city VARCHAR(50)
+);
+INSERT INTO students VALUES('Priya',85,'Wardha');
+INSERT INTO students VALUES('Rahul',35,'Nagpur');
+INSERT INTO students VALUES('Sneha',72,'Wardha');
+INSERT INTO students VALUES('Amit',90,'Nagpur');
+SELECT*FROM students;
+SELECT*FROM students WHERE city='Wardha';
+SELECT*FROM students WHERE marks>60 ORDER BY marks DESC;
+SELECT*FROM students WHERE city='Nagpur' AND marks<40;
+SELECT city,COUNT(*) FROM students GROUP BY city;
+SELECT city , AVG(marks) FROM students GROUP BY city;
+SET SQL_SAFE_UPDATES=0;
+UPDATE students SET marks=50 WHERE name='Rahul';
+SELECT*FROM students;
+DELETE FROM students WHERE name ='Amit';
