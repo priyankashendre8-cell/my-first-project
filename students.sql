@@ -33,9 +33,16 @@ INSERT INTO marks VALUES
 (2,'SQL',88),
 (3,'SQL',92);
 SELECT * FROM marks;
-
 DESCRIBE students;
 ALTER TABLE students ADD id INT AUTO_INCREMENT PRIMARY KEY FIRST;
 SELECT students.name,marks.subject,marks.marks
 FROM students 
 JOIN marks ON students.id=marks.student_id;
+
+
+---Day 3-LEFT JOIN Practice---
+
+INSERT INTO students (name,marks,city) VALUES('Amit',0,'Pune');
+SELECT students.name,marks.subject,marks.marks
+FROM students
+LEFT JOIN marks ON students.id=marks.student_id;
