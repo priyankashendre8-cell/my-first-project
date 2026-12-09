@@ -19,3 +19,23 @@ SET SQL_SAFE_UPDATES=0;
 UPDATE students SET marks=50 WHERE name='Rahul';
 SELECT*FROM students;
 DELETE FROM students WHERE name ='Amit';
+
+---Day 3-JOIN Practice---
+
+USE school;
+SHOW TABLES;
+CREATE TABLE marks(
+student_id INT,
+subject VARCHAR(50),
+marks INT);
+INSERT INTO marks VALUES
+(1,'SQL',95),
+(2,'SQL',88),
+(3,'SQL',92);
+SELECT * FROM marks;
+
+DESCRIBE students;
+ALTER TABLE students ADD id INT AUTO_INCREMENT PRIMARY KEY FIRST;
+SELECT students.name,marks.subject,marks.marks
+FROM students 
+JOIN marks ON students.id=marks.student_id;
